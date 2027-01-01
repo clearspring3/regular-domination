@@ -1,0 +1,9 @@
+{
+  "title": "Two domination parameters in regular graphs",
+  "creators": [{"name": "ClearSpring", "affiliation": "ClearSpring Research Lab"}],
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "mit",
+  "keywords": ["graph theory", "2-domination", "total domination", "SAT", "Lean 4"],
+  "description": "<p>Research software and preprint on the minimum order of a regular counterexample to Graffiti.pc conjecture 402 and a logarithmic separation in graphs with a total dominating pair. Includes finite certificates and partial Lean checks.</p><p>Code is licensed under MIT. The manuscript, documentation, metadata and research data are licensed under CC BY 4.0 where copyright applies.</p>"
+}

@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}REGULAR GRAPHS \quad / \quad DOMINATION}
+\fancyhead[R]{\small Preprint \quad 1 January 2027}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\gt}{\gamma_t}
+\newcommand{\ggt}{\gamma_2}
+\newcommand{\F}{\mathbb F_2}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\LARGE\bfseries\color{ink} Two domination parameters in regular graphs\par}
+{\large Minimum counterexample order and logarithmic separation\par}
+{\small ClearSpring Research Lab \quad v1.0.0\par}
+\medskip
+\textbf{Abstract.} We determine the least order of a connected regular graph for which $\ggt>2\gt$. It is 16. The proof reduces the small orders to three finite satisfiability problems with independently replayable refutations. For regular graphs with a total dominating pair, we also prove a logarithmic upper bound on $\ggt$ and construct examples within one of this bound at every power of two from 16 onwards.
+
+\section{The regular case of Conjecture 402}
+All graphs are finite, simple and connected, of order $n>2$. A total dominating set meets every open neighbourhood, including those of its own members. A 2-dominating set gives each vertex \emph{outside} the set at least two neighbours in it. Denote their respective minimum sizes by $\gt$ and $\ggt$.
+
+Conjecture 402 of DeLaVi\~na's \emph{Written on the Wall II} [1] bounds $\ggt$ by twice the sum of $\gt$ and two counts. These count isolated vertices in the subgraph induced by the minimum-degree vertices, and vertices having exactly one maximum-degree neighbour. In a regular graph of degree $d\ge2$ both counts vanish. The registry credits Du and Senk with earlier counterexamples in the unrestricted class [2]. Senk also gives a family with unbounded excess [3]. We study the regular restriction.
+
+\begin{theorem}\label{main}
+The minimum order of a regular graph satisfying $\ggt>2\gt$ is 16.
+\end{theorem}
+
+\textbf{A witness.} Number vertices from 0. The following decimal integers encode adjacency rows in order, with bit $j$ indicating adjacency to vertex $j$.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+510&65025&32265&48645&7905&58193&52529&62737\\
+15073&18750&24798&33630&49566&34222&5862&14570
+\end{tabular}
+\end{center}
+The matrix is symmetric with zero diagonal and every row has eight ones. Vertices 0 and 1 totally dominate. The set $\{0,1,2,4,5\}$ 2-dominates. None of the $\binom{16}{4}=1820$ four-sets does, as checked by the following exhaustive test. For each four-set mask $D$, find an index $i$ outside it whose row intersected with $D$ gives a mask $x$ with $x\mathbin{\&}(x-1)=0$ (taking zero separately). This says $x$ has at most one set bit. Supersets preserve 2-domination. Thus $\ggt=5$ and $\gt=2$. The file \texttt{Witness.lean} checks these Boolean computations by kernel reduction.
+
+\newpage
+\section{Excluding orders below 16}
+Write $t=\gt$ and suppose $n\le15$ and $\ggt>2t$. Counting open neighbourhoods gives $dt\ge n$, which excludes $d=2$. For $d\ge3$ every vertex in a maximum cut has at least half its neighbours across the cut, or moving it improves the cut. The smaller shore therefore 2-dominates, giving $\ggt\le\lfloor n/2\rfloor$.
+
+\subsection*{Three or more total dominators}
+If $t\ge3$, the cut bound forces $t=3$ and $n\in\{14,15\}$, so $d\ge5$. For $d\ge6$, fix a total dominating triple. At most 12 vertices are outside. Only those seeing the triple exactly once need attention. Each such vertex can be covered by choosing itself or one of its $d-1$ neighbours outside the triple. For a still uncovered vertex, all these choices remain unused. With $u$ uncovered after $i$ choices, averaging gives a choice covering at least $\lceil6u/(12-i)\rceil$. The successive upper bounds on the residual are $12,6,2,0$. This yields a 2-dominating set of size at most six.
+
+If $d=5$, parity gives $n=14$. A maximum cut must split $7$--$7$. Every vertex has at least three neighbours across. If any vertex has two neighbours on its own shore, removing it from that shore gives a 2-dominating six-set. Hence each shore induces a matching and isolates.
+
+If one shore contains two edges, take one endpoint of each. Each endpoint has four neighbours across, so they have a common neighbour there. Replace both endpoints by this common neighbour. The removed vertices see their retained partners and the new vertex. Every remaining opposite vertex retains at least two neighbours in the set since it started with at least four across.
+
+Thus each shore has at most one edge. A total dominating triple cannot lie in one shore, which has isolates. Suppose two members lie in shore $A$ and the third is $b$ opposite. The two cover at most two vertices of $A$ by open neighbourhoods, and $b$ covers at most five. Covering all seven forces the two to be endpoints of the unique edge and $b$ to miss both. Then $b$ is undominated.
+
+\subsection*{A total dominating pair}
+Let $a,b$ be a total dominating pair. They are adjacent and $d\ge n/2$. In the core $C=V\setminus\{a,b\}$ let $X$ consist of the $2d-n$ vertices adjacent to both and $U=C\setminus X$. Every pair in $C$ must have a common neighbour in $U$ in the complement of the induced core. Otherwise adding that pair to $a,b$ gives a 2-dominating four-set. The cut bound allows us to assume $n\ge10$.
+
+\newpage
+Each $u\in U$ has complement degree $q=n-d-2$. Hence $U$ is nonempty and $q\ge2$. For fixed $v\in C$, each complement neighbour in $U$ accounts for at most $q-1$ possible partners of $v$. Thus every $v$ has at least $L=\lceil(n-3)/(q-1)\rceil$ complement neighbours in $U$. In particular $q\ge L$. If $|X|\ge2$, a common complement neighbour in $U$ of two members of $X$ shows $q\ge L+2$.
+
+Checking $10\le n\le15$, $\lceil n/2\rceil\le d<n$, $nd$ even, leaves exactly the three cases below. The arithmetic check in \texttt{Reduction.lean} also includes $n=9,16$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $d$ & Variables & Clauses & Checked additions\\
+\midrule
+12 & 6 & 4,786 & 25,956 & 5,989\\
+14 & 7 & 11,409 & 64,002 & 75,241\\
+15 & 8 & 16,632 & 94,572 & 144,465\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Finite exclusion.} Use a Boolean variable for each unordered edge. Fix the hubs and their common and exclusive neighbour classes by relabelling. Each exclusive class has $n-d-1$ members. Impose degree $d$ at each core vertex. For each four-set $S$, require a disjunction of witness variables indexed by $v\notin S$. A true witness forbids every pair of edges from $v$ to distinct members of $S$. Vertices already forced to see both hubs in $S$ may be omitted.
+
+Within each class choose the lexicographically greatest row-major upper triangle under relabelling. For $i<j$ in that class, compare rows $i,j$ in increasing column order omitting $i,j$. The first difference cannot be $0,1$, since swapping $i,j$ would increase the upper triangle. The first changed entry would be the edge from $i$ to the differing column, and edge $ij$ is unchanged. The guard variables in \texttt{extremal.py} may be set to indicate equal prefixes. Thus every putative graph yields a satisfying assignment.
+
+All three formulas were refuted by CaDiCaL. The supplied checker replays the indicated additions using reverse unit propagation. It assumes the negation of each added clause and propagates the cited earlier clauses to contradiction, ending with a derived empty clause. Retaining previously proved clauses after deletion is sound. A second encoding with direct degree clauses, lexicographic minima and witnesses for three absent edges also returned unsatisfiable with Kissat. This completes the computer-assisted proof of Theorem~\ref{main}.
+
+\newpage
+\section{A logarithmic separation}
+Let $M(n)$ maximize $\ggt$ over regular graphs of order $n$ with $\gt=2$.
+\begin{theorem}
+$M(n)\le2+\lfloor\log_2(n-1)\rfloor$. For every $m\ge3$, there is a $2^m$-regular graph on $2^{m+1}$ vertices with $\gt=2$ and $\ggt=m+1$. Consequently $\limsup_{n\to\infty} M(n)/\log_2 n=1$.
+\end{theorem}
+\textbf{Upper bound.} Delete a total dominating pair. Closed core neighbourhoods have size at least $d-1$, strictly over half the core when $d>n/2$. At equality each core vertex sees exactly one hub, so the size is $d$, again strictly over half. By symmetry of adjacency, a uniformly chosen closed core neighbourhood covers on average more than half of any nonempty residual set. Choose a maximizer. For residual sizes $u,u'$ before and after a step, integrality gives $u'+1\le(u+1)/2$. Starting at $n-2$, after at most $\lfloor\log_2(n-1)\rfloor$ choices the residual plus one is below two. Add both hubs.
+
+\textbf{Construction.} Set $N=2^m$. Take two copies $L,R$ of the nonzero vectors in $\F^m$. In odd dimension let $B$ be the dot product. In even dimension use $B(x,y)=x^TPy$, where $P$ swaps consecutive pairs of coordinates. Each form is symmetric and nondegenerate. Join distinct vertices whose labels pair to one, irrespective of layer. Add adjacent hubs $a,b$, joining $a$ to $L$ and $b$ to $R$.
+
+Each hub has degree $N$. Each label has $N/2$ partners per layer before excluding itself. Thus vertices with $B(x,x)=1$ have degree $N$, all others $N+1$. Delete a cross-layer perfect matching on the latter vertices, avoiding edges between standard basis labels.
+
+For even $m$, all labels are eligible. Temporarily excluding basis-to-basis edges leaves $2k+1$ vertices per side for $k=N/2-1$, with $m$ vertices of degree $k$ and the rest of degree $k+1$ per side. Nonempty left sets of size at most $k$ have at least $k$ neighbours. A set of size $k+1$ contains a vertex of degree $k+1$ since $m\le k$. Larger sets meet every right neighbourhood. Hall's theorem applies.
+
+For odd $m$, eligible labels are nonzero even-weight vectors. The even-weight subspace has orthogonal complement spanned by the odd-weight all-ones vector. The restriction is nondegenerate, so the eligible bipartite graph is $N/4$-regular and admits a perfect matching. No basis vector is eligible.
+
+\newpage
+\textbf{Exact value.} Choose $b$ and the standard basis in $L$. Each nonbasis vertex in $L$ sees its weight in selected basis vertices. In $R$, a basis vertex retains its unique basis partner and a nonbasis vertex loses at most one of at least two partners. All of $R$ sees $b$, and $a$ sees $b$ and the selected basis vertices.
+
+For the converse, suppose a 2-dominating set $D$ has size at most $m$. Let $S$ be the selected core labels and $T$ those selected twice, with $s=|S|$ and $t=|T|$. Define
+\[
+ f:\F^m\longrightarrow\F^S,\qquad f(x)=(B(x,y))_{y\in S}.
+\]
+Every nonzero kernel element belongs to $T$. Neither copy sees a selected core vertex and each has only one hub neighbour. Writing $k=m-s$ gives
+\[
+ k+1\le2^k\le|\ker f|\le1+t\le1+k.
+\]
+Equality forces $k=t\in\{0,1\}$, surjectivity, and $T=\ker f\setminus\{0\}$. Since $s+t=m$, no hub was selected. As $m\ge3$, there is a singly selected label. Take a preimage of its unit vector. Both copies see at most one selected vertex, forcing that preimage into $T$ despite its nonzero image. This proves the lower bound. The limiting assertion follows by taking powers of two.
+
+\textbf{Question.} The order-16 witness attains the upper bound, giving $M(16)=5$. For which $r\ge5$ is $M(2^r)=r+1$? The construction above gives $r$ and leaves a gap of one.
+
+\section*{Verification and provenance}
+This AI-assisted preprint makes no priority claim. The accompanying code separates finite checks from proofs in prose. Lean checks executable witness tests and selected arithmetic and algebraic lemmas. The graph reductions, SAT encoding and certificate checker require review. The archive includes the formulas and binary traces. See \texttt{VERIFY.md} for reproduction.
+
+\small
+[1] E. DeLaVi\~na, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Written on the Wall II}, Graffiti.pc, Conjecture 402, January 2010. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Registry data}, entry 402.
+
+[2] University of Houston--Downtown, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json}{comments on entry 402}, December 2026. Reports by Jiaxiang Du and Benjamin Senk.
+
+[3] B. Senk, \href{https://github.com/benjaminsenk/conjectures/tree/main/graph-theory/chapter-01-wowii-402}{Conjecture 402, counterexamples and infinite family}, public research repository, 2026.
+\end{document}

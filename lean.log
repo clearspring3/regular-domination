@@ -1,0 +1,4 @@
+'paired_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'greedy_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'both_hubs_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'circuit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

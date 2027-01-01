@@ -1,0 +1,8 @@
+*.olean*
+*.ilean
+*.aux
+*.out
+regular-domination.log
+__pycache__/
+.lake/
+.venv/
